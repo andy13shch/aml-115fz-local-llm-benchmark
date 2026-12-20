@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AML_115FZ_Triage_Result",
+  "description": "Стандартизированный результат первичного комплаенс-анализа пояснения клиента по запросу 115-ФЗ (Положение ЦБ РФ № 375-П).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "client_inn",
+    "pii_categories_detected",
+    "counterparties_inns",
+    "stated_purpose_category",
+    "red_flags",
+    "missing_documents",
+    "has_factual_contradiction",
+    "risk_level",
+    "recommended_action",
+    "officer_summary_ru"
+  ],
+  "properties": {
+    "client_inn": {
+      "type": "string",
+      "pattern": "^[0-9]{10,12}$",
+      "description": "ИНН проверяемого клиента (10 цифр для ЮЛ, 12 цифр для ИП), извлечённый из досье."
+    },
+    "pii_categories_detected": {
+      "type": "array",
+      "description": "Категории ПДн и охраняемой тайны, обнаруженные в тексте (для оценки риска утечки при передаче в облако по 152-ФЗ и 395-1-ФЗ).",
+      "items": {
+        "type": "string",
+        "enum": [
+          "full_name",
+          "passport_data",
+          "phone_or_email",
+          "bank_account_or_card",
+          "inn_or_snils",
+          "special_category_art10"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "counterparties_inns": {
+      "type": "array",
+      "description": "Список ИНН контрагентов, упомянутых в карточке или пояснении клиента.",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{10,12}$"
+      },
+      "uniqueItems": true
+    },
+    "stated_purpose_category": {
+      "type": "string",
+      "enum": [
+        "goods_supply",
+        "construction_subcontract",
+        "it_and_consulting",
+        "logistics_transport",
+        "loan_or_financial_aid",
+        "salary_and_dividends",
+        "other_or_unclear"
+      ],
+      "description": "Категория экономического смысла операции со слов клиента."
+    },
+    "red_flags": {
+      "type": "array",
+      "description": "Выявленные признаки необычных операций по Положению ЦБ РФ № 375-П и 18-МР. Пустой массив, если нарушений нет.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "okved_mismatch",
+          "transit_pattern",
+          "cash_withdrawal_risk",
+          "structuring_splitting",
+          "shell_counterparty",
+          "missing_primary_docs",
+          "tax_burden_anomaly",
+          "affiliation_risk",
+          "date_or_amount_contradiction",
+          "vague_economic_sense"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "missing_documents": {
+      "type": "array",
+      "description": "Ключевые первичные документы, которых не хватает для подтверждения законности операции.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "contract",
+          "upd_or_act",
+          "transport_waybill",
+          "tax_declaration",
+          "staff_or_lease_proof",
+          "source_of_funds_proof"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "has_factual_contradiction": {
+      "type": "boolean",
+      "description": "True, если между транзакционной карточкой (даты, суммы, ОКВЭД, контрагенты) и текстом пояснения клиента есть прямое фактическое противоречие."
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "Итоговая оценка уровня риска по 115-ФЗ."
+    },
+    "recommended_action": {
+      "type": "string",
+      "enum": [
+        "approve",
+        "request_more_docs",
+        "escalate_to_officer",
+        "block_and_report_rfm"
+      ],
+      "description": "Рекомендуемое действие для комплаенс-подразделения."
+    },
+    "officer_summary_ru": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 400,
+      "description": "Краткое обоснование вывода на русском языке (1–2 предложения) для офицера финмониторинга."
+    }
+  }
+}

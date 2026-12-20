@@ -1,0 +1,35 @@
+{
+  "total_cases": 90,
+  "by_risk_level": {
+    "low": 30,
+    "medium": 30,
+    "high": 30
+  },
+  "by_action": {
+    "approve": 30,
+    "request_more_docs": 20,
+    "escalate_to_officer": 10,
+    "block_and_report_rfm": 30
+  },
+  "by_red_flag": {
+    "missing_primary_docs": 60,
+    "tax_burden_anomaly": 35,
+    "vague_economic_sense": 11,
+    "okved_mismatch": 17,
+    "date_or_amount_contradiction": 17,
+    "structuring_splitting": 11,
+    "transit_pattern": 24,
+    "cash_withdrawal_risk": 12,
+    "affiliation_risk": 6,
+    "shell_counterparty": 12
+  },
+  "by_pii_category": {
+    "bank_account_or_card": 53,
+    "full_name": 90,
+    "inn_or_snils": 90,
+    "passport_data": 35,
+    "phone_or_email": 75,
+    "special_category_art10": 21
+  },
+  "with_contradiction": 17
+}

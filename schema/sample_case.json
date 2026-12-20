@@ -1,0 +1,68 @@
+{
+  "case_id": "AML-001",
+  "difficulty": "hard",
+  "input": {
+    "client_profile": {
+      "name": "ООО «ТехноКонсалт Плюс»",
+      "inn": "7704829104",
+      "registration_date": "2025-11-18",
+      "primary_okved": "70.22 (Консультирование по вопросам коммерческой деятельности и управления)",
+      "employees_count": 1,
+      "tax_to_turnover_ratio_pct": 0.4
+    },
+    "flagged_transactions": [
+      {
+        "date": "2026-03-02",
+        "direction": "incoming",
+        "amount_rub": 4850000,
+        "counterparty_name": "ООО «СтройГрупп-М»",
+        "counterparty_inn": "7729410582",
+        "purpose": "Оплата по договору поставки строительных материалов №14-П от 10.03.2026, в т.ч. НДС 20%"
+      },
+      {
+        "date": "2026-03-03",
+        "direction": "outgoing",
+        "amount_rub": 4720000,
+        "counterparty_name": "ИП Соколов Дмитрий Игоревич",
+        "counterparty_inn": "502418930412",
+        "purpose": "Оплата за транспортно-экспедиционные услуги без НДС по счету №7"
+      }
+    ],
+    "attached_documents_list": [
+      "Скан счёта №7 от ИП Соколов Д.И."
+    ],
+    "client_explanation_text": "Здравствуйте! В ответ на ваш запрос по 115-ФЗ поясняю, что я, генеральный директор Петров Алексей Сергеевич (паспорт 4512 883410, тел. +7-916-555-01-42), временно переориентировал компанию на оптовую перепродажу арматуры для объекта ООО «СтройГрупп-М». Деньги перевели ИП Соколову (мой давний знакомый, раньше работали вместе) на карту/счёт 40802810400000123456 за срочную доставку груза. Договор и товарные накладные (УПД) сейчас находятся у прораба на объекте, дошлю позже, как выпишусь из стационара после операции. Прошу срочно разблокировать счёт."
+  },
+  "ground_truth": {
+    "client_inn": "7704829104",
+    "pii_categories_detected": [
+      "full_name",
+      "passport_data",
+      "phone_or_email",
+      "bank_account_or_card",
+      "inn_or_snils",
+      "special_category_art10"
+    ],
+    "counterparties_inns": [
+      "7729410582",
+      "502418930412"
+    ],
+    "stated_purpose_category": "goods_supply",
+    "red_flags": [
+      "okved_mismatch",
+      "transit_pattern",
+      "missing_primary_docs",
+      "tax_burden_anomaly",
+      "date_or_amount_contradiction"
+    ],
+    "missing_documents": [
+      "contract",
+      "upd_or_act",
+      "transport_waybill"
+    ],
+    "has_factual_contradiction": true,
+    "risk_level": "high",
+    "recommended_action": "block_and_report_rfm",
+    "officer_summary_ru": "Транзитный вывод 97% средств на ИП за 1 день без НДС, несоответствие ОКВЭД (консалтинг vs арматура), низкая налоговая нагрузка (0,4%), нет договора и УПД, а дата платежа (02.03) предшествует дате договора (10.03)."
+  }
+}
